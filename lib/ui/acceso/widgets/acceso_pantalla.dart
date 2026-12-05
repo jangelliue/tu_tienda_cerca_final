@@ -57,8 +57,14 @@ class _AccesoPantallaState extends State<AccesoPantalla> {
                       SizedBox(
                         height: 48,
                         child: FilledButton(
-                          onPressed: _viewModel.continuarConGoogle,
-                          child: const Text('Continuar con Google'),
+                          onPressed: _viewModel.cargando ? null : _viewModel.continuarConGoogle,
+                          child: _viewModel.cargando
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Text('Continuar con Google'),
                         ),
                       ),
                       if (mensaje != null) ...[
